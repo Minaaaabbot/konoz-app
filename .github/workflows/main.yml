@@ -14,7 +14,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -42,7 +42,7 @@ jobs:
 
       - name: Setup Capacitor and Android project
         run: |
-          npm install --no-save @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
+          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
             cat << 'EOF' > capacitor.config.json
           {
@@ -56,7 +56,6 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
-          sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g" node_modules/@capacitor/android/capacitor/build.gradle || true
 
       - name: Build Debug APK
         working-directory: android
